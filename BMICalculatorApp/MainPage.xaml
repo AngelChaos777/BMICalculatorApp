@@ -1,0 +1,91 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BMICalculatorApp.MainPage"
+             BackgroundColor="#F4F6F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="25">
+
+            <!-- Title -->
+            <Label Text="BMI Calculator"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#1E293B"/>
+
+            <!-- Input Card -->
+            <Border StrokeThickness="0"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <!-- Height -->
+                    <Border BackgroundColor="#1E293B"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12">
+                        <Entry x:Name="HeightEntry"
+                               Placeholder="Height (meters)"
+                               Keyboard="Numeric"
+                               FontSize="16"/>
+                    </Border>
+
+                    <!-- Weight -->
+                    <Border BackgroundColor="#1E293B"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12">
+                        <Entry x:Name="WeightEntry"
+                               Placeholder="Weight (kg)"
+                               Keyboard="Numeric"
+                               FontSize="16"/>
+                    </Border>
+
+                    <!-- Button -->
+                    <Button Text="Calculate BMI"
+                            Clicked="OnCalculateClicked"
+                            BackgroundColor="#3B82F6"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="12"
+                            HeightRequest="50"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Result Card -->
+            <Border StrokeThickness="0"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Your Result"
+                           FontSize="16"
+                           HorizontalOptions="Center"
+                           TextColor="#64748B"/>
+
+                    <Label x:Name="ResultLabel"
+                           FontSize="36"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="#0F172A"
+                           Text="--"/>
+
+                    <Label x:Name="CategoryLabel"
+                           FontSize="18"
+                           HorizontalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="#64748B"
+                           Text="Enter values above"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
