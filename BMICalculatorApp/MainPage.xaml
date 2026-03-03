@@ -28,9 +28,11 @@
                             StrokeShape="RoundRectangle 12"
                             Padding="12">
                         <Entry x:Name="HeightEntry"
-                               Placeholder="Height (meters)"
+                               Placeholder="Height (cm)"
                                Keyboard="Numeric"
-                               FontSize="16"/>
+                               FontSize="16"
+                               TextColor="White"
+                               PlaceholderColor="#CBD5E1"/> 
                     </Border>
 
                     <!-- Weight -->
@@ -41,7 +43,9 @@
                         <Entry x:Name="WeightEntry"
                                Placeholder="Weight (kg)"
                                Keyboard="Numeric"
-                               FontSize="16"/>
+                               FontSize="16"
+                               TextColor="White"
+                               PlaceholderColor="#CBD5E1"/>     
                     </Border>
 
                     <!-- Button -->

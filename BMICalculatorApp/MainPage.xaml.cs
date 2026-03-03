@@ -9,20 +9,24 @@ public partial class MainPage : ContentPage
 
     private void OnCalculateClicked(object? sender, EventArgs e)
     {
-        if (!double.TryParse(HeightEntry.Text, out double height) ||
-            !double.TryParse(WeightEntry.Text, out double weight))
+        if (!double.TryParse(HeightEntry.Text?.Trim(), out double heightCm) ||
+            !double.TryParse(WeightEntry.Text?.Trim(), out double weight))
         {
             ShowError("Enter valid numbers");
             return;
         }
 
-        if (height <= 0 || weight <= 0)
+        if (heightCm <= 0 || weight <= 0)
         {
             ShowError("Values must be positive");
             return;
         }
 
-        double bmi = weight / (height * height);
+        // Convert cm to meters
+        double heightMeters = heightCm / 100.0;
+
+        double bmi = weight / (heightMeters * heightMeters);
+
         ResultLabel.Text = bmi.ToString("F2");
 
         var (category, color) = GetBMICategory(bmi);
